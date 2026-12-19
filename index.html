@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Actions — CI/CD &amp; Software Delivery Guide</title>
+  <meta name="description" content="A clean, classroom-ready guide to Git CI/CD, GitHub Actions workflows, environments, and automated deployment." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Editorial Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>GitHub Actions Guide</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="Primary">
+        <a href="#automation">Automation</a>
+        <a href="#cicd">CI/CD</a>
+        <a href="#activities">Activities</a>
+        <a href="#environments">Environments</a>
+        <a href="#integration">Integration</a>
+        <a href="#yaml">YAML</a>
+        <a href="#keywords">Keywords</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO (Deep Navy) -->
+    <section class="band band-navy hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow eyebrow-light">DEVOPS FUNDAMENTALS</p>
+          <h1>GitHub Actions</h1>
+          <p class="hero-subtitle">Understanding CI/CD and Automating Software Delivery</p>
+          <p class="hero-meta">Classroom Guide &middot; Engineering Students &amp; DevOps Beginners</p>
+          <div class="hero-actions">
+            <a href="#integration" class="btn btn-accent">Start Integration Guide</a>
+            <a href="#cicd" class="btn btn-outline-light">Explore CI/CD Concepts</a>
+          </div>
+        </div>
+
+        <!-- Editorial Line Illustration inspired by the PDF cover -->
+        <div class="hero-visual" aria-hidden="true">
+          <svg viewBox="0 0 420 290" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-svg">
+            <!-- Subtle decorative orbits -->
+            <path d="M58 128C42 94 78 52 120 72" stroke="#8FB8DE" stroke-width="1.2" stroke-opacity="0.45" />
+            <path d="M276 238C304 252 332 216 364 232" stroke="#8FB8DE" stroke-width="1.2" stroke-opacity="0.45" />
+            <circle cx="88" cy="66" r="4" fill="#F5F1E8" />
+            <polygon points="74,112 81,124 67,124" fill="#A7CBE8" />
+            <rect x="352" y="84" width="12" height="12" transform="rotate(45 352 84)" stroke="#8FB8DE" stroke-width="1.2" stroke-opacity="0.6" />
+            <circle cx="328" cy="54" r="3" fill="#A7CBE8" />
+
+            <!-- Conveyor legs -->
+            <rect x="86" y="212" width="10" height="32" rx="2" fill="#F5F1E8" stroke="#1C2A44" stroke-width="1.8" />
+            <rect x="200" y="182" width="10" height="36" rx="2" fill="#F5F1E8" stroke="#1C2A44" stroke-width="1.8" />
+            <line x1="68" y1="244" x2="112" y2="244" stroke="#8FB8DE" stroke-width="1.5" stroke-opacity="0.5" />
+            <line x1="184" y1="218" x2="226" y2="218" stroke="#8FB8DE" stroke-width="1.5" stroke-opacity="0.5" />
+
+            <!-- Conveyor belt -->
+            <path d="M62 192 L322 104 C334 100 344 114 334 124 L82 216 C64 222 50 198 62 192 Z" fill="#F5F1E8" stroke="#1C2A44" stroke-width="2" />
+            <!-- Rollers -->
+            <circle cx="82" cy="204" r="6" fill="#A7CBE8" stroke="#1C2A44" stroke-width="1.6" />
+            <circle cx="122" cy="190" r="5" fill="#F5F1E8" stroke="#1C2A44" stroke-width="1.6" />
+            <circle cx="162" cy="176" r="5" fill="#F5F1E8" stroke="#1C2A44" stroke-width="1.6" />
+            <circle cx="202" cy="162" r="5" fill="#F5F1E8" stroke="#1C2A44" stroke-width="1.6" />
+            <circle cx="242" cy="148" r="5" fill="#F5F1E8" stroke="#1C2A44" stroke-width="1.6" />
+
+            <!-- Package 1 -->
+            <g transform="translate(88, 152)">
+              <polygon points="0,12 18,4 36,12 18,20" fill="#A7CBE8" stroke="#1C2A44" stroke-width="1.8" />
+              <polygon points="0,12 18,20 18,40 0,32" fill="#FBF9F5" stroke="#1C2A44" stroke-width="1.8" />
+              <polygon points="36,12 18,20 18,40 36,32" fill="#E6EEF6" stroke="#1C2A44" stroke-width="1.8" />
+            </g>
+            <!-- Package 2 -->
+            <g transform="translate(152, 130)">
+              <polygon points="0,12 18,4 36,12 18,20" fill="#A7CBE8" stroke="#1C2A44" stroke-width="1.8" />
+              <polygon points="0,12 18,20 18,40 0,32" fill="#FBF9F5" stroke="#1C2A44" stroke-width="1.8" />
+              <polygon points="36,12 18,20 18,40 36,32" fill="#E6EEF6" stroke="#1C2A44" stroke-width="1.8" />
+            </g>
+            <!-- Package 3 -->
+            <g transform="translate(216, 108)">
+              <polygon points="0,12 18,4 36,12 18,20" fill="#A7CBE8" stroke="#1C2A44" stroke-width="1.8" />
+              <polygon points="0,12 18,20 18,40 0,32" fill="#FBF9F5" stroke="#1C2A44" stroke-width="1.8" />
+              <polygon points="36,12 18,20 18,40 36,32" fill="#E6EEF6" stroke="#1C2A44" stroke-width="1.8" />
+            </g>
+
+            <!-- Verification Gate Arch -->
+            <path d="M214 176 V112 C214 70 250 52 282 52 C314 52 346 74 346 116 V196 L326 202 V118 C326 86 306 72 282 72 C258 72 234 86 234 114 V170 Z" fill="#FBF9F5" stroke="#1C2A44" stroke-width="2" />
+            <path d="M234 170 V114 C234 86 258 72 282 72 C306 72 326 86 326 118 V202 L314 198 V118 C314 94 298 84 282 84 C264 84 246 94 246 114 V166 Z" fill="#A7CBE8" stroke="#1C2A44" stroke-width="1.6" />
+
+            <!-- Checkmark Badge on Gate -->
+            <circle cx="282" cy="64" r="24" fill="#FBF9F5" stroke="#1C2A44" stroke-width="2.2" />
+            <path d="M271 64 L279 72 L295 55" stroke="#A54B2E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. THE CORE PROBLEM (Warm Cream) -->
+    <section class="band band-cream" id="automation">
+      <div class="container">
+        <p class="eyebrow">THE CORE PROBLEM</p>
+        <h2>Why Do We Need Automation?</h2>
+        <p class="lead">
+          Without automation, developers repeat the same five steps by hand on every single code change.
+          Manual repetition wastes time and lets small mistakes slip into production.
+        </p>
+
+        <div class="steps-5">
+          <article class="step-col">
+            <span class="step-num">01</span>
+            <h3>Write Code</h3>
+            <p>Add a new feature or fix a bug on your local machine.</p>
+          </article>
+          <article class="step-col">
+            <span class="step-num">02</span>
+            <h3>Build</h3>
+            <p>Install packages and compile the app into a runnable form.</p>
+          </article>
+          <article class="step-col">
+            <span class="step-num">03</span>
+            <h3>Run Tests</h3>
+            <p>Check that functions still return the right answers.</p>
+          </article>
+          <article class="step-col">
+            <span class="step-num">04</span>
+            <h3>Check Quality</h3>
+            <p>Scan for style issues, bugs, and security risks.</p>
+          </article>
+          <article class="step-col">
+            <span class="step-num">05</span>
+            <h3>Deploy</h3>
+            <p>Copy the finished app onto a server for users.</p>
+          </article>
+        </div>
+
+        <div class="editorial-note">
+          <strong>Automation</strong> runs these exact steps the same way on every change, with zero skipped checks.
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. KEY DEFINITIONS: WHAT IS CI/CD? (Sky Blue) -->
+    <section class="band band-sky" id="cicd">
+      <div class="container">
+        <p class="eyebrow">KEY DEFINITIONS</p>
+        <h2>What Is CI/CD?</h2>
+
+        <div class="cards-3">
+          <article class="card">
+            <span class="pill">CI</span>
+            <h3>Continuous Integration</h3>
+            <p>Developers merge code into a shared repository often, and every change is built and tested automatically.</p>
+          </article>
+          <article class="card">
+            <span class="pill">CD &middot; Delivery</span>
+            <h3>Continuous Delivery</h3>
+            <p>Every build that passes all checks is packaged and ready to release, waiting for a person to approve it.</p>
+          </article>
+          <article class="card">
+            <span class="pill">CD &middot; Deployment</span>
+            <h3>Continuous Deployment</h3>
+            <p>Every passing build goes live to real users automatically with no manual approval button.</p>
+          </article>
+        </div>
+
+        <div class="callout-bar">
+          <strong>Real-world example:</strong> A food-delivery app fixes a broken menu price. Once the automated tests pass, the fix ships to customers minutes later.
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EVOLUTION & PLATFORM OVERVIEW (Warm Cream) -->
+    <section class="band band-cream" id="platform">
+      <div class="container">
+        <p class="eyebrow">EVOLUTION OF CI/CD TOOLS</p>
+        <h2>From Hudson and Jenkins to GitHub Actions</h2>
+        <p class="lead">
+          <strong>Hudson</strong> was an early open-source CI server. <strong>Jenkins</strong> forked from Hudson and grew into a widely used automation server powered by plugins. <strong>GitHub Actions</strong> brings CI/CD directly inside GitHub using YAML files in your repository.
+        </p>
+
+        <div class="table-wrap">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th>Aspect</th>
+                <th>Jenkins</th>
+                <th>GitHub Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Hosting</strong></td>
+                <td>You install and maintain a server</td>
+                <td>Managed by GitHub</td>
+              </tr>
+              <tr>
+                <td><strong>Setup</strong></td>
+                <td>Server plus plugins</td>
+                <td>YAML file in the repository</td>
+              </tr>
+              <tr>
+                <td><strong>Extensions</strong></td>
+                <td>Plugins</td>
+                <td>Marketplace actions</td>
+              </tr>
+              <tr>
+                <td><strong>Best fit</strong></td>
+                <td>Custom, self-managed pipelines</td>
+                <td>Projects already on GitHub</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <hr class="section-divider" />
+
+        <p class="eyebrow">PLATFORM OVERVIEW</p>
+        <h2>How GitHub Actions Works</h2>
+        <p class="lead">GitHub Actions is GitHub's built-in platform for automating build, test, and deploy tasks directly alongside your code.</p>
+
+        <div class="flow-diagram" role="list" aria-label="GitHub Actions flow">
+          <div class="flow-node" role="listitem">
+            <span class="flow-title">Event</span>
+            <span class="flow-sub">(e.g. git push)</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"><span>triggers</span>&rarr;</div>
+          <div class="flow-node flow-node-accent" role="listitem">
+            <span class="flow-title">Workflow</span>
+            <span class="flow-sub">(YAML file)</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"><span>contains</span>&rarr;</div>
+          <div class="flow-node" role="listitem">
+            <span class="flow-title">Jobs</span>
+            <span class="flow-sub">(groups of steps)</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"><span>contain</span>&rarr;</div>
+          <div class="flow-node" role="listitem">
+            <span class="flow-title">Steps</span>
+            <span class="flow-sub">(individual tasks)</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"><span>executed on</span>&rarr;</div>
+          <div class="flow-node" role="listitem">
+            <span class="flow-title">Runner</span>
+            <span class="flow-sub">(virtual machine)</span>
+          </div>
+        </div>
+
+        <div class="mini-grid-4">
+          <div>
+            <h4>Event</h4>
+            <p>An activity like a <code>push</code> or <code>pull_request</code> that starts automation.</p>
+          </div>
+          <div>
+            <h4>Workflow</h4>
+            <p>The automated process defined in a YAML file inside <code>.github/workflows/</code>.</p>
+          </div>
+          <div>
+            <h4>Job &amp; Step</h4>
+            <p>A job groups steps; each step runs one shell command or Marketplace action.</p>
+          </div>
+          <div>
+            <h4>Runner</h4>
+            <p>The virtual machine (such as <code>ubuntu-latest</code>) that executes the job.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SIX MAJOR CI/CD ACTIVITIES (Sky Blue) -->
+    <section class="band band-sky" id="activities">
+      <div class="container">
+        <p class="eyebrow">PART 01 &middot; WHAT DOES CI/CD AUTOMATE?</p>
+        <h2>Six Major CI/CD Automation Activities</h2>
+
+        <div class="activities-grid">
+          <article class="activity-item">
+            <span class="activity-num">01</span>
+            <div>
+              <h3>Unit Testing</h3>
+              <p>Verify individual functions and small code units automatically on every push, catching bugs when they are cheapest to fix.</p>
+            </div>
+          </article>
+          <article class="activity-item">
+            <span class="activity-num">02</span>
+            <div>
+              <h3>Static Code Analysis</h3>
+              <p>Inspect source code for style violations, complexity, and bugs without running it (e.g., Pylint, SonarQube).</p>
+            </div>
+          </article>
+          <article class="activity-item">
+            <span class="activity-num">03</span>
+            <div>
+              <h3>Code Quality &amp; Vulnerability Analysis</h3>
+              <p>Scan source code and third-party libraries for known security flaws (e.g., CodeQL, Dependabot).</p>
+            </div>
+          </article>
+          <article class="activity-item">
+            <span class="activity-num">04</span>
+            <div>
+              <h3>Build &amp; Other Automation</h3>
+              <p>Install dependencies, compile source code, and package the runnable artifact or container for release.</p>
+            </div>
+          </article>
+          <article class="activity-item">
+            <span class="activity-num">05</span>
+            <div>
+              <h3>Reports</h3>
+              <p>Publish test results, code coverage, and green/red pass-fail status directly in the GitHub Actions tab.</p>
+            </div>
+          </article>
+          <article class="activity-item">
+            <span class="activity-num">06</span>
+            <div>
+              <h3>Deployment</h3>
+              <p>Deliver the verified build to staging or live environments with environment secrets, approval gates, and rollback.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Deployment Chevron Flow -->
+        <div class="deploy-chevrons" aria-label="Deployment progression">
+          <div class="chevron-step">
+            <div class="chevron-bar">Checks Pass</div>
+            <p>Code &amp; security checks succeed</p>
+          </div>
+          <div class="chevron-step">
+            <div class="chevron-bar">Test Site</div>
+            <p>Deploy to staging environment</p>
+          </div>
+          <div class="chevron-step">
+            <div class="chevron-bar">Approval Gate</div>
+            <p>Review &amp; approve the release</p>
+          </div>
+          <div class="chevron-step">
+            <div class="chevron-bar">Live Customers</div>
+            <p>Deploy to production</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ARCHITECTURE & ENVIRONMENTS (Warm Cream) -->
+    <section class="band band-cream" id="environments">
+      <div class="container">
+        <p class="eyebrow">PART 02 &middot; CI/CD ARCHITECTURE</p>
+        <h2>Inside the Pipeline &amp; Environments</h2>
+        <p class="lead">
+          Once a developer pushes committed code to GitHub, the pipeline runs checks sequentially or in parallel before promoting the release across <strong>DEV</strong>, <strong>STAGING</strong>, and <strong>PRODUCTION</strong>.
+        </p>
+
+        <!-- Parallel Pipeline Diagram -->
+        <div class="pipeline-box">
+          <div class="pipe-col">
+            <div class="pipe-chip">GitHub Repo</div>
+          </div>
+          <span class="pipe-arrow">&rarr;</span>
+          <div class="pipe-col">
+            <div class="pipe-chip">Build</div>
+          </div>
+          <span class="pipe-arrow">&rarr;</span>
+          <div class="pipe-col pipe-parallel">
+            <div class="pipe-chip">Unit Testing</div>
+            <div class="pipe-chip">Static Analysis</div>
+            <div class="pipe-chip">Security Analysis</div>
+          </div>
+          <span class="pipe-arrow">&rarr;</span>
+          <div class="pipe-col">
+            <div class="pipe-chip">Test Reports</div>
+          </div>
+          <span class="pipe-arrow">&rarr;</span>
+          <div class="pipe-col">
+            <div class="pipe-chip pipe-chip-accent">Deployment</div>
+          </div>
+        </div>
+        <p class="mono-caption">Parallel stages speed up feedback while ensuring every check completes before deployment.</p>
+
+        <!-- Environments Comparison Table -->
+        <h3 class="sub-heading">DEV vs STAGING vs PRODUCTION</h3>
+        <div class="table-wrap">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>DEV</th>
+                <th>STAGING</th>
+                <th>PRODUCTION</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Purpose</strong></td>
+                <td>Active feature development &amp; debugging</td>
+                <td>Final validation (QA &amp; UAT)</td>
+                <td>Live application for real users</td>
+              </tr>
+              <tr>
+                <td><strong>Users</strong></td>
+                <td>Developers</td>
+                <td>QA and testers</td>
+                <td>Customers</td>
+              </tr>
+              <tr>
+                <td><strong>Stability</strong></td>
+                <td>Frequently changing</td>
+                <td>Relatively stable</td>
+                <td>Highly stable</td>
+              </tr>
+              <tr>
+                <td><strong>Testing</strong></td>
+                <td>Initial integration testing</td>
+                <td>Acceptance testing</td>
+                <td>Constant monitoring &amp; alerting</td>
+              </tr>
+              <tr>
+                <td><strong>Deployment</strong></td>
+                <td>Frequent (throughout the day)</td>
+                <td>Controlled</td>
+                <td>Verified, approved releases</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. HANDS-ON INTEGRATION LAB (Warm Cream / Interactive Tabs) -->
+    <section class="band band-sky" id="integration">
+      <div class="container">
+        <p class="eyebrow">PART 03 &middot; HANDS-ON INTEGRATION</p>
+        <h2>How to Integrate Everything End-to-End</h2>
+        <p class="lead">
+          Follow the 4-step workflow to connect your local code, automated tests, GitHub repository, and GitHub Actions—whether you're building Python, Java, or deploying a static site to GitHub Pages.
+        </p>
+
+        <!-- Stack Selector Tabs -->
+        <div class="tabs" role="tablist" aria-label="Choose integration stack">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="python">Python + pytest (CI)</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="java">Java Calculator (CI)</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="pages">GitHub Pages (CD)</button>
+        </div>
+
+        <!-- TAB 1: Python -->
+        <div class="tab-panel active" id="tab-python" role="tabpanel">
+          <div class="lab-grid">
+            <div class="lab-card">
+              <span class="pill">Step 1 &middot; Project Structure</span>
+              <pre><code>python-ci-project/
+├── addition.py          # Application code
+├── test_addition.py     # Unit tests (pytest)
+└── .github/
+    └── workflows/
+        └── ci.yml       # GitHub Actions workflow</code></pre>
+            </div>
+            <div class="lab-card">
+              <div class="card-head">
+                <span class="pill">Step 2 &middot; App &amp; Tests</span>
+                <button class="copy-btn" data-copy="py-code">Copy</button>
+              </div>
+              <pre id="py-code"><code># addition.py
+def add_two(a, b):
+    return a + b
+
+# test_addition.py
+from addition import add_two
+
+def test_add():
+    assert add_two(2, 3) == 5
+    assert add_two(-10, 4) == -6
+    assert add_two(0, 0) == 0</code></pre>
+            </div>
+            <div class="lab-card">
+              <div class="card-head">
+                <span class="pill">Step 3 &middot; Verify Locally</span>
+                <button class="copy-btn" data-copy="py-local">Copy</button>
+              </div>
+              <pre id="py-local"><code>pip install pytest
+pytest -v</code></pre>
+              <div class="terminal-mock">
+                <div class="term-bar">terminal &mdash; python-ci-project</div>
+                <pre><code>$ pytest -v
+collected 3 items
+test_addition.py::test_add_positive <span class="pass">PASSED [ 33%]</span>
+test_addition.py::test_add_negative <span class="pass">PASSED [ 66%]</span>
+test_addition.py::test_add_zero     <span class="pass">PASSED [100%]</span>
+<span class="pass">============ 3 passed in 0.04s ============</span></code></pre>
+              </div>
+            </div>
+            <div class="lab-card">
+              <div class="card-head">
+                <span class="pill">Step 4 &middot; Push to GitHub</span>
+                <button class="copy-btn" data-copy="git-push-cmd">Copy</button>
+              </div>
+              <pre id="git-push-cmd"><code>git init
+git add .
+git commit -m "Add project and CI workflow"
+git branch -M main
+git remote add origin YOUR_GITHUB_REPO_URL
+git push -u origin main</code></pre>
+              <p class="small-note">After pushing, open the <strong>Actions</strong> tab on GitHub to see the green checkmarks for every matrix job.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Java -->
+        <div class="tab-panel" id="tab-java" role="tabpanel">
+          <div class="lab-grid">
+            <div class="lab-card">
+              <span class="pill">Step 1 &middot; Project Structure</span>
+              <pre><code>gitci/
+├── Calculator.java      # Core logic
+├── Main.java            # Caller class
+├── CalculatorTest.java  # Automated test runner
+└── .github/
+    └── workflows/
+        └── ci.yml       # Java CI pipeline</code></pre>
+            </div>
+            <div class="lab-card">
+              <div class="card-head">
+                <span class="pill">Step 2 &middot; Compile &amp; Test Locally</span>
+                <button class="copy-btn" data-copy="java-local">Copy</button>
+              </div>
+              <pre id="java-local"><code>javac Calculator.java Main.java CalculatorTest.java
+java CalculatorTest
+java Main</code></pre>
+              <p class="small-note">If any test fails, <code>CalculatorTest</code> calls <code>System.exit(1)</code> so GitHub Actions marks the build as failed.</p>
+            </div>
+            <div class="lab-card lab-card-wide">
+              <div class="card-head">
+                <span class="pill">Step 3 &middot; .github/workflows/ci.yml</span>
+                <button class="copy-btn" data-copy="java-yaml">Copy</button>
+              </div>
+              <pre id="java-yaml"><code class="yaml-code">name: Java Calculator CI
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+      - name: Compile
+        run: javac Calculator.java Main.java CalculatorTest.java
+      - name: Run Tests
+        run: java CalculatorTest</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: GitHub Pages -->
+        <div class="tab-panel" id="tab-pages" role="tabpanel">
+          <div class="lab-grid">
+            <div class="lab-card">
+              <span class="pill">Step 1 &middot; Enable GitHub Pages</span>
+              <ol class="clean-list">
+                <li>Push your static site (<code>index.html</code>, <code>styles.css</code>, <code>script.js</code>) to a GitHub repository.</li>
+                <li>Open <strong>Settings &rarr; Pages</strong> in your repository.</li>
+                <li>Under <strong>Build and deployment</strong>, set Source to <strong>GitHub Actions</strong> (or <strong>Deploy from a branch &rarr; main / root</strong>).</li>
+                <li>Every push to <code>main</code> automatically publishes your live site at <code>https://&lt;username&gt;.github.io/&lt;repo&gt;/</code>.</li>
+              </ol>
+            </div>
+            <div class="lab-card">
+              <div class="card-head">
+                <span class="pill">Step 2 &middot; .github/workflows/deploy.yml</span>
+                <button class="copy-btn" data-copy="pages-yaml">Copy</button>
+              </div>
+              <pre id="pages-yaml"><code class="yaml-code">name: Deploy to GitHub Pages
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+      - id: deployment
+        uses: actions/deploy-pages@v4</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. YAML LINE-BY-LINE EXPLORER & RUNNERS (Warm Cream) -->
+    <section class="band band-cream" id="yaml">
+      <div class="container">
+        <p class="eyebrow">PART 04 &amp; 05 &middot; CODE WALKTHROUGH</p>
+        <h2>Understanding YAML Line by Line</h2>
+        <p class="lead">
+          <strong>YAML</strong> (YAML Ain't Markup Language) uses indentation instead of brackets. Click any section below to highlight how each part of <code>.github/workflows/ci.yml</code> works.
+        </p>
+
+        <div class="yaml-explorer">
+          <div class="yaml-code-panel">
+            <div class="card-head">
+              <span class="mono-label">.github/workflows/ci.yml</span>
+              <button class="copy-btn" data-copy="full-yaml">Copy YAML</button>
+            </div>
+            <div class="yaml-lines" id="full-yaml">
+              <div class="y-block active" data-section="trigger"><pre>name: My First GitHub Actions
+on: [push]</pre></div>
+              <div class="y-block" data-section="jobs"><pre>jobs:
+  build:
+    runs-on: ubuntu-latest</pre></div>
+              <div class="y-block" data-section="matrix"><pre>    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]</pre></div>
+              <div class="y-block" data-section="checkout"><pre>    steps:
+      - uses: actions/checkout@v4</pre></div>
+              <div class="y-block" data-section="setup"><pre>      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}</pre></div>
+              <div class="y-block" data-section="deps"><pre>      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest</pre></div>
+              <div class="y-block" data-section="tests"><pre>      - name: Run Tests
+        run: pytest -v</pre></div>
+            </div>
+          </div>
+
+          <div class="yaml-explain-panel" id="yamlExplain">
+            <button class="explain-item active" data-section="trigger">
+              <span class="explain-tag">01 &middot; Name &amp; Trigger</span>
+              <p><code>name</code> labels the workflow in the Actions tab; <code>on: [push]</code> runs it on every push. Other triggers: <code>pull_request</code>, <code>workflow_dispatch</code>, <code>schedule</code>.</p>
+            </button>
+            <button class="explain-item" data-section="jobs">
+              <span class="explain-tag">02 &middot; Jobs &amp; Runner</span>
+              <p><code>jobs</code> holds all work; <code>build</code> is the job ID; <code>runs-on: ubuntu-latest</code> picks a clean GitHub-hosted Ubuntu VM.</p>
+            </button>
+            <button class="explain-item" data-section="matrix">
+              <span class="explain-tag">03 &middot; Strategy &amp; Matrix</span>
+              <p><code>matrix</code> runs the job in parallel across multiple versions (here Python 3.11 and 3.12) to verify compatibility.</p>
+            </button>
+            <button class="explain-item" data-section="checkout">
+              <span class="explain-tag">04 &middot; Checkout Action</span>
+              <p><code>uses: actions/checkout@v4</code> downloads your repository files onto the runner so subsequent steps can build and test them.</p>
+            </button>
+            <button class="explain-item" data-section="setup">
+              <span class="explain-tag">05 &middot; Setup Runtime</span>
+              <p><code>with</code> passes inputs and <code>${{ }}</code> evaluates dynamic expressions like the current matrix version.</p>
+            </button>
+            <button class="explain-item" data-section="deps">
+              <span class="explain-tag">06 &middot; Install Dependencies</span>
+              <p><code>run: |</code> executes multi-line shell commands on the runner to install required packages.</p>
+            </button>
+            <button class="explain-item" data-section="tests">
+              <span class="explain-tag">07 &middot; Run Tests</span>
+              <p>Executes the test suite. If even a single assertion fails, the step exits non-zero and marks the job as failed.</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Runners Sub-section -->
+        <div class="runners-grid">
+          <article class="card card-bordered">
+            <span class="pill">Cloud Managed</span>
+            <h3>GitHub-Hosted Runners</h3>
+            <p>Virtual machines (Ubuntu, Windows, macOS) managed and updated by GitHub. Fresh, clean environment on every run with zero server maintenance.</p>
+          </article>
+          <article class="card card-bordered">
+            <span class="pill">Your Hardware</span>
+            <h3>Self-Hosted Runners</h3>
+            <p>Your own physical or cloud machines registered with GitHub. Ideal for custom hardware, GPUs, or private network access.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. KEYWORD CHEAT SHEET (Sky Blue) -->
+    <section class="band band-sky" id="keywords">
+      <div class="container">
+        <div class="keywords-header">
+          <div>
+            <p class="eyebrow">PART 06 &middot; REVISION &amp; REFERENCE</p>
+            <h2>Important GitHub Actions Keywords</h2>
+          </div>
+          <label class="search-wrap" aria-label="Filter keywords">
+            <input type="search" id="keywordFilter" placeholder="Filter keywords (e.g. matrix, needs)..." />
+          </label>
+        </div>
+
+        <div class="keywords-grid" id="keywordsGrid">
+          <div class="kw-row"><code>name</code><span>Names a workflow or step</span></div>
+          <div class="kw-row"><code>steps</code><span>Lists operations in a job</span></div>
+          <div class="kw-row"><code>on</code><span>Sets workflow triggers</span></div>
+          <div class="kw-row"><code>uses</code><span>Reuses a Marketplace action</span></div>
+          <div class="kw-row"><code>jobs</code><span>Defines all jobs in a workflow</span></div>
+          <div class="kw-row"><code>with</code><span>Passes inputs to an action</span></div>
+          <div class="kw-row"><code>build</code><span>Job identifier</span></div>
+          <div class="kw-row"><code>run</code><span>Executes shell commands</span></div>
+          <div class="kw-row"><code>runs-on</code><span>Selects the runner OS</span></div>
+          <div class="kw-row"><code>${{ }}</code><span>Evaluates dynamic expressions</span></div>
+          <div class="kw-row"><code>strategy</code><span>Configures execution strategies</span></div>
+          <div class="kw-row"><code>needs</code><span>Sets job dependencies</span></div>
+          <div class="kw-row"><code>matrix</code><span>Runs across multiple configurations</span></div>
+          <div class="kw-row"><code>env</code><span>Defines environment variables</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. FINAL TAKEAWAY (Deep Navy) -->
+    <section class="band band-navy takeaway">
+      <div class="container">
+        <p class="eyebrow eyebrow-light">FINAL TAKEAWAY</p>
+
+        <div class="takeaway-flow" aria-label="End-to-end software delivery flow">
+          <div class="tf-node">Write<br />Code</div>
+          <span class="tf-arrow" aria-hidden="true">&rarr;</span>
+          <div class="tf-node">Push<br />Code</div>
+          <span class="tf-arrow" aria-hidden="true">&rarr;</span>
+          <div class="tf-node tf-node-accent">Automate<br />Testing</div>
+          <span class="tf-arrow" aria-hidden="true">&rarr;</span>
+          <div class="tf-node">Validate<br />Quality</div>
+          <span class="tf-arrow" aria-hidden="true">&rarr;</span>
+          <div class="tf-node">Deploy<br />Application</div>
+        </div>
+
+        <blockquote class="closing-quote">
+          GitHub Actions enables developers to focus on writing quality software while automating repetitive development and delivery activities.
+        </blockquote>
+
+        <footer class="site-footer">
+          <span>DevOps Fundamentals &middot; Git CI/CD &amp; GitHub Actions</span>
+          <a href="#top">Back to top &uarr;</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
